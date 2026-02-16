@@ -38,3 +38,6 @@ type Provider interface {
 // SQLXDB implements some sqlx functions.
 type SQLXDB struct {
 }
+
+// Ensure SQLXDB remains a Provider implementation.
+var _ Provider = (*SQLXDB)(nil)
