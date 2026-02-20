@@ -2,7 +2,7 @@ APP_NAME ?= url-shortener
 BIN_DIR ?= bin
 CMD_DIR ?= ./cmd
 
-.PHONY: help tidy fmt vet test build run clean check
+.PHONY: help tidy fmt vet test build run clean check mocks
 
 help:
 	@echo "Available targets:"
@@ -10,6 +10,7 @@ help:
 	@echo "  make fmt    - Format all Go files"
 	@echo "  make vet    - Run go vet"
 	@echo "  make test   - Run unit tests"
+	@echo "  make mocks  - Generate mocks from go:generate directives"
 	@echo "  make build  - Build binary into $(BIN_DIR)/$(APP_NAME)"
 	@echo "  make run    - Run the app from $(CMD_DIR)"
 	@echo "  make clean  - Remove build artifacts"
@@ -26,6 +27,9 @@ vet:
 
 test:
 	go test ./...
+
+mocks:
+	go generate ./...
 
 build:
 	mkdir -p $(BIN_DIR)
