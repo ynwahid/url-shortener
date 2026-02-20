@@ -7,6 +7,8 @@ import (
 	dbx "github.com/ynwahid/url-shortener/pkg/sqlx"
 )
 
+//go:generate mockgen -source=types.go -destination=types_mock.go -package=pgsql
+
 // PostgresProvider defines the minimal PostgreSQL operations
 // used by repositories.
 type PostgresProvider interface {
