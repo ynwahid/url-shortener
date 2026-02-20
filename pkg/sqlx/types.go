@@ -7,6 +7,8 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
+//go:generate mockgen -source=types.go -destination=types_mock.go -package=sqlx
+
 // QueryerContext is implemented by *sqlx.DB and *sqlx.Tx.
 type QueryerContext interface {
 	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
